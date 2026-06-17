@@ -5,15 +5,18 @@ import Navbar from "@/components/layout/navbar";
 import Footer from "@/components/layout/footer";
 import { Toaster } from "sonner";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+});
 
 export const metadata: Metadata = {
   title: "Strawbury Stays | Serviced Homes for Teams on the Move",
   description:
-    "Fully serviced, ready‑to‑live‑in homes for corporate guests and long‑stay professionals across Greater Manchester. No hotel hassle. Just real homes with real service.",
+    "Fully serviced, ready‑to‑live‑in homes for corporate guests and long‑stay professionals across Greater Manchester.",
   keywords: [
     "serviced apartments Manchester",
-    "corporate housing Manchester",
+    "corporate housing",
     "long stay apartments",
     "serviced homes",
     "business accommodation",
@@ -39,9 +42,9 @@ export const metadata: Metadata = {
     siteName: "Strawbury Stays",
     images: [
       {
-        url: "https://peachpuff-dunlin-460956.hostingersite.com/wp-content/uploads/2023/11/Copy-of-Untitled-600-x-270-px.png",
-        width: 600,
-        height: 270,
+        url: "https://strawburystays.com/wp-content/uploads/2025/04/strawbury_stays.png",
+        width: 1200,
+        height: 630,
         alt: "Strawbury Stays",
       },
     ],
@@ -54,19 +57,8 @@ export const metadata: Metadata = {
     description:
       "Fully serviced homes for corporate guests and long‑stay professionals across Greater Manchester.",
     images: [
-      "https://peachpuff-dunlin-460956.hostingersite.com/wp-content/uploads/2023/11/Copy-of-Untitled-600-x-270-px.png",
+      "https://strawburystays.com/wp-content/uploads/2025/04/strawbury_stays.png",
     ],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
   },
 };
 
@@ -76,8 +68,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body className={inter.className}>
+    <html lang="en" className={`scroll-smooth ${inter.variable}`}>
+      <body className="font-sans antialiased">
         <Navbar />
         {children}
         <Footer />
