@@ -2,21 +2,20 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { allPropertiesLink, properties } from "@/lib/properties";
 
 export default function AggressivePrefetch() {
   const router = useRouter();
 
   useEffect(() => {
     router.prefetch("/");
+    fetch("/data/price-comparison.json", { cache: "force-cache" }).catch(() => undefined);
 
     const links = [
       "https://bookings.strawburystays.com",
-      allPropertiesLink,
-      ...properties.map((property) => property.link),
+      "https://strawburystays.com",
     ].map((href) => {
       const link = document.createElement("link");
-      link.rel = href === "https://bookings.strawburystays.com" ? "preconnect" : "prefetch";
+      link.rel = "preconnect";
       link.href = href;
       document.head.appendChild(link);
       return link;

@@ -30,13 +30,7 @@ export const metadata: Metadata = {
   creator: "Strawbury Stays",
   publisher: "Strawbury Stays",
   icons: {
-    icon: [
-      { url: "https://strawburystays.com/wp-content/uploads/2025/04/cropped-Untitled-design-4-1-32x32.png", sizes: "32x32" },
-      { url: "https://strawburystays.com/wp-content/uploads/2025/04/cropped-Untitled-design-4-1-192x192.png", sizes: "192x192" },
-    ],
-    apple: [
-      { url: "https://strawburystays.com/wp-content/uploads/2025/04/cropped-Untitled-design-4-1-180x180.png", sizes: "180x180" },
-    ],
+    icon: "/favicon.ico",
   },
   openGraph: {
     title: "Strawbury Stays | Greater Manchester Corporate Housing",
