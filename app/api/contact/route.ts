@@ -1,15 +1,21 @@
 import { NextResponse } from "next/server";
-import { Resend } from "resend";
-
-const resend = new Resend(process.env.RESEND_API_KEY);
 
 export async function POST(request: Request) {
   try {
     const { name, email, company, phone, message } = await request.json();
 
-    // Send to your business email
+    const resendApiKey = process.env.RESEND_API_KEY;
+
+    if (!resendApiKey) {
+      console.warn("RESEND_API_KEY not set. Skipping email send.");
+      return NextResponse.json({ success: true, warning: "Email not sent – API key missing." });
+    }
+
+    const { Resend } = await import("resend");
+    const resend = new Resend(resendApiKey);
+
     await resend.emails.send({
-      from: "Strawbury Stays <onboarding@resend.dev>", // replace with verified domain
+      from: "Strawbury Stays <onboarding@resend.dev>",
       to: "hello@strawburystays.com",
       subject: `New enquiry from ${name}${company ? ` at ${company}` : ""}`,
       replyTo: email,
