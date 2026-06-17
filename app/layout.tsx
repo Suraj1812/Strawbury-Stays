@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { ViewTransitions } from "next-view-transitions";
+import "mapbox-gl/dist/mapbox-gl.css";
 import "./globals.css";
 import Navbar from "@/components/layout/navbar";
 import Footer from "@/components/layout/footer";
 import { Toaster } from "sonner";
+import PersistentConversionLayer from "@/components/conversion/persistent-conversion-layer";
+import EmergencySupportBanner from "@/components/conversion/emergency-support-banner";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -11,9 +15,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Strawbury Stays | Serviced Homes for Teams on the Move",
+  title: "Strawbury Stays | Greater Manchester Corporate Housing",
   description:
-    "Fully serviced, ready‑to‑live‑in homes for corporate guests and long‑stay professionals across Greater Manchester.",
+    "Premium serviced homes for corporate teams across Greater Manchester. Faster than hotels, more reliable than Airbnb, with 24/7 human support.",
   keywords: [
     "serviced apartments Manchester",
     "corporate housing",
@@ -35,9 +39,9 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
-    title: "Strawbury Stays | Serviced Homes for Teams on the Move",
+    title: "Strawbury Stays | Greater Manchester Corporate Housing",
     description:
-      "Fully serviced homes for corporate guests and long‑stay professionals across Greater Manchester.",
+      "Premium serviced homes for corporate teams across Greater Manchester. Faster than hotels, more reliable than Airbnb.",
     url: "https://strawburystays.com",
     siteName: "Strawbury Stays",
     images: [
@@ -53,9 +57,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Strawbury Stays | Serviced Homes for Teams on the Move",
+    title: "Strawbury Stays | Greater Manchester Corporate Housing",
     description:
-      "Fully serviced homes for corporate guests and long‑stay professionals across Greater Manchester.",
+      "Premium serviced homes for corporate teams across Greater Manchester. Faster than hotels, more reliable than Airbnb.",
     images: [
       "https://strawburystays.com/wp-content/uploads/2025/04/strawbury_stays.png",
     ],
@@ -68,13 +72,23 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`scroll-smooth ${inter.variable}`}>
-      <body className="font-sans antialiased">
-        <Navbar />
-        {children}
-        <Footer />
-        <Toaster position="bottom-right" richColors />
-      </body>
-    </html>
+    <ViewTransitions>
+      <html lang="en" className={`scroll-smooth ${inter.variable}`}>
+        <head>
+          <link rel="preconnect" href="https://bookings.strawburystays.com" />
+          <link rel="preconnect" href="https://strawburystays.com" />
+          <link rel="dns-prefetch" href="https://bookings.strawburystays.com" />
+          <link rel="dns-prefetch" href="https://strawburystays.com" />
+        </head>
+        <body className="pb-20 font-sans antialiased sm:pb-14">
+          <Navbar />
+          {children}
+          <Footer />
+          <PersistentConversionLayer />
+          <EmergencySupportBanner />
+          <Toaster position="bottom-right" richColors />
+        </body>
+      </html>
+    </ViewTransitions>
   );
 }

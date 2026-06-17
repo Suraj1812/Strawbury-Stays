@@ -37,7 +37,7 @@ export default function Contact() {
         });
 
         if (res.ok) {
-            toast.success("Message sent! We'll be in touch within a few hours.");
+            toast.success("Message sent. Human support is on it.");
             reset();
         } else {
             toast.error("Something went wrong. Please email us directly.");
@@ -54,12 +54,12 @@ export default function Contact() {
                     transition={{ duration: 0.6 }}
                     className="text-center mb-16"
                 >
-                    <span className="text-rose-600 font-semibold text-sm uppercase tracking-widest">Get in touch</span>
+                    <span className="text-rose-600 font-semibold text-sm uppercase tracking-widest">Get a human</span>
                     <h2 className="text-3xl font-bold text-gray-900 sm:text-4xl mt-3 mb-4">
-                        Let's <span className="text-rose-600">talk</span>
+                        House your team <span className="text-rose-600">in 24 hours</span>
                     </h2>
                     <p className="text-lg text-gray-600 max-w-xl mx-auto">
-                        Whether you need one apartment or fourteen, we're ready to help.
+                        Whether you need one apartment or fourteen, a real person will move fast.
                     </p>
                 </motion.div>
 
@@ -76,7 +76,7 @@ export default function Contact() {
                                 { icon: <Mail className="h-5 w-5" />, title: "Email", value: "hello@strawburystays.com", href: "mailto:hello@strawburystays.com" },
                                 { icon: <Phone className="h-5 w-5" />, title: "Phone", value: "+44 161 123 4567", href: "tel:+441611234567" },
                                 { icon: <MapPin className="h-5 w-5" />, title: "Location", value: "Greater Manchester, UK", href: null },
-                                { icon: <Clock className="h-5 w-5" />, title: "Response time", value: "Within 2 hours", href: null },
+                                { icon: <Clock className="h-5 w-5" />, title: "Response time", value: "Average 4 minutes", href: null },
                             ].map((item, i) => (
                                 <div key={i} className="flex gap-4">
                                     <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-rose-50 flex items-center justify-center text-rose-600">
@@ -96,7 +96,7 @@ export default function Contact() {
                             ))}
                         </div>
 
-                        <div className="rounded-2xl overflow-hidden h-48 shadow-lg">
+                        <div className="rounded-lg overflow-hidden h-48 shadow-lg">
                             <iframe
                                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d75993.44325565057!2d-2.3214134846730573!3d53.48075926185028!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x487a4d4c5226f5db%3A0xd9be143804fe6baa!2sManchester!5e0!3m2!1sen!2suk!4v1717000000000"
                                 width="100%"
@@ -131,7 +131,7 @@ export default function Contact() {
                                 <Input placeholder="Phone (optional)" type="tel" {...register("phone")} className="h-12 rounded-xl" />
                             </div>
                             <Textarea
-                                placeholder="Tell us about your requirements... *"
+                                placeholder="Team size, dates, Manchester area... *"
                                 rows={5}
                                 {...register("message")}
                                 className="rounded-xl resize-none"
@@ -146,7 +146,7 @@ export default function Contact() {
                                     "Sending..."
                                 ) : (
                                     <>
-                                        <Send className="mr-2 h-5 w-5" /> Send message
+                                        <Send className="mr-2 h-5 w-5" /> House Your Team in 24 Hours
                                     </>
                                 )}
                             </Button>

@@ -6,57 +6,36 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Bed, Bath, Maximize, MapPin, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { properties, recentlyViewedKey, type Property } from "@/lib/properties";
 
-const properties = [
-    {
-        id: 1,
-        name: "Bright & Elegant 2-Bedroom Stay",
-        location: "Stockport, Greater Manchester",
-        beds: 2,
-        baths: 1,
-        sqft: 680,
-        images: [
-            "https://strawburystays.com/wp-content/uploads/2025/04/Copy-of-1000346864-680x510.jpg",
-            "https://strawburystays.com/wp-content/uploads/2025/04/shutterstock_2041568867-scaled.jpg",
-        ],
-        available: true,
-        lat: 53.4084,
-        lng: -2.1496,
-        link: "https://bookings.strawburystays.com/en/bright-elegant-2-bedroom-stay-in-stockport",
-    },
-    {
-        id: 2,
-        name: "Comfy Apartment with Free Parking",
-        location: "Bury Town, Greater Manchester",
-        beds: 2,
-        baths: 1,
-        sqft: 750,
-        images: [
-            "https://strawburystays.com/wp-content/uploads/2025/04/shutterstock_2439777605-680x510.jpg",
-            "https://strawburystays.com/wp-content/uploads/2025/04/bury-market.jpg",
-        ],
-        available: true,
-        lat: 53.5935,
-        lng: -2.2985,
-        link: "https://bookings.strawburystays.com/en/comfy-entire-apartment-with-free-parking-in-bury-town",
-    },
-    {
-        id: 3,
-        name: "2BR Apt – Etihad Stadium, City Access",
-        location: "Etihad Campus, Manchester",
-        beds: 2,
-        baths: 1,
-        sqft: 700,
-        images: [
-            "https://strawburystays.com/wp-content/uploads/2025/04/shutterstock_1955126611-680x510.jpg",
-            "https://strawburystays.com/wp-content/uploads/2025/04/Bedroom1-680x510.png",
-        ],
-        available: true,
-        lat: 53.4831,
-        lng: -2.2004,
-        link: "https://bookings.strawburystays.com/en/2br-apt-etihad-stadium-city-access-sleeps-6",
-    },
-];
+function saveRecentlyViewed(property: Property) {
+    if (typeof window === "undefined") {
+        return;
+    }
+
+    const stored = window.localStorage.getItem(recentlyViewedKey);
+    let existing: Pick<Property, "id" | "name" | "location" | "images" | "link" | "nightlyRate">[] = [];
+
+    try {
+        existing = stored ? JSON.parse(stored) : [];
+    } catch {
+        existing = [];
+    }
+    const next = [
+        {
+            id: property.id,
+            name: property.name,
+            location: property.location,
+            images: property.images,
+            link: property.link,
+            nightlyRate: property.nightlyRate,
+        },
+        ...existing.filter((item) => item.id !== property.id),
+    ].slice(0, 3);
+
+    window.localStorage.setItem(recentlyViewedKey, JSON.stringify(next));
+    window.dispatchEvent(new Event("strawbury-recently-viewed"));
+}
 
 export default function Properties() {
     const [currentImage, setCurrentImage] = useState<Record<number, number>>({});
@@ -90,7 +69,7 @@ export default function Properties() {
                         <span className="text-rose-600">Featured</span> properties
                     </h2>
                     <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                        Hand‑picked properties that meet our high standards. More available on request.
+                        Hand-picked properties with corporate-ready standards, fast booking links, and no hotel markups.
                     </p>
                 </motion.div>
 
@@ -103,7 +82,7 @@ export default function Properties() {
                             viewport={{ once: true }}
                             transition={{ duration: 0.5, delay: idx * 0.1 }}
                         >
-                            <Card className="overflow-hidden group hover:shadow-2xl transition-all duration-500 border-0 shadow-md">
+                            <Card className="group overflow-hidden border-0 shadow-md transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl md:hover:[transform:perspective(1000px)_rotateX(2deg)_rotateY(-2deg)_translateY(-8px)]">
                                 <div className="relative h-64 bg-gray-200 overflow-hidden">
                                     <Image
                                         src={property.images[currentImage[property.id] || 0]}
@@ -117,12 +96,14 @@ export default function Properties() {
 
                                     <button
                                         onClick={(e) => { e.preventDefault(); prevImage(property.id, property.images.length); }}
+                                        aria-label={`Previous image for ${property.name}`}
                                         className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/80 backdrop-blur flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-lg"
                                     >
                                         <ChevronLeft className="h-5 w-5 text-gray-700" />
                                     </button>
                                     <button
                                         onClick={(e) => { e.preventDefault(); nextImage(property.id, property.images.length); }}
+                                        aria-label={`Next image for ${property.name}`}
                                         className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/80 backdrop-blur flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-lg"
                                     >
                                         <ChevronRight className="h-5 w-5 text-gray-700" />
@@ -153,6 +134,9 @@ export default function Properties() {
                                     <h3 className="font-bold text-xl text-gray-900 mb-4 group-hover:text-rose-600 transition-colors">
                                         {property.name}
                                     </h3>
+                                    <div className="mb-4 rounded-lg bg-rose-50 px-3 py-2 text-sm font-bold text-rose-700">
+                                        From £{property.nightlyRate}/night for corporate stays
+                                    </div>
                                     <div className="flex items-center gap-5 text-sm text-gray-600 pb-4 border-b border-gray-100">
                                         <span className="flex items-center"><Bed className="h-4 w-4 mr-1.5" /> {property.beds} beds</span>
                                         <span className="flex items-center"><Bath className="h-4 w-4 mr-1.5" /> {property.baths} bath</span>
@@ -163,9 +147,10 @@ export default function Properties() {
                                             href={property.link}
                                             target="_blank"
                                             rel="noopener noreferrer"
+                                            onClick={() => saveRecentlyViewed(property)}
                                             className="inline-flex items-center gap-1 text-rose-600 hover:text-rose-700 font-semibold text-sm group/link"
                                         >
-                                            Book now <ArrowRight className="h-4 w-4 transition-transform group-hover/link:translate-x-1" />
+                                            Book Now - No Hotel Markups <ArrowRight className="h-4 w-4 transition-transform group-hover/link:translate-x-1" />
                                         </a>
                                         <a
                                             href={`https://www.google.com/maps?q=${property.lat},${property.lng}`}
@@ -173,7 +158,7 @@ export default function Properties() {
                                             rel="noopener noreferrer"
                                             className="text-gray-400 hover:text-rose-600 transition text-xs"
                                         >
-                                            View on map
+                                            View coverage
                                         </a>
                                     </div>
                                 </CardContent>

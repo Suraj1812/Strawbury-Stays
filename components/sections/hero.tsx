@@ -2,7 +2,9 @@
 import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Building2, Home, Star } from "lucide-react";
+import { BadgeCheck, Building2, ShieldCheck, Star } from "lucide-react";
+import BookingFlow from "@/components/conversion/booking-flow";
+import PriceComparisonWidget from "@/components/conversion/price-comparison-widget";
 
 export default function Hero() {
   const ref = useRef<HTMLDivElement>(null);
@@ -17,35 +19,39 @@ export default function Hero() {
     <section
       ref={ref}
       id="home"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
+      className="relative flex min-h-[92vh] items-center justify-center overflow-hidden pt-28 pb-16"
     >
       <div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-rose-900/80 to-gray-900 z-10" />
       <motion.div style={{ y, opacity }} className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-[url('https://strawburystays.com/wp-content/uploads/2025/04/shutterstock_2041568867-scaled.jpg')] bg-cover bg-center" />
       </motion.div>
 
-      <div className="relative z-20 max-w-5xl mx-auto px-4 text-center">
+      <div className="relative z-20 mx-auto max-w-6xl px-4 text-center">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.2 }}
         >
-          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-rose-600/30 backdrop-blur-md border border-rose-400/20 text-rose-100 text-sm font-medium mb-8">
+          <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-rose-400/20 bg-rose-600/30 px-4 py-2 text-sm font-medium text-rose-100 backdrop-blur-md">
             <Star className="h-4 w-4 fill-rose-300 text-rose-300" />
-            Trusted by teams across Manchester
+            Greater Manchester corporate housing for teams that move fast
           </span>
+          <div className="mx-auto mb-8 flex w-fit items-center gap-2 rounded-lg border border-green-300/25 bg-green-500/15 px-4 py-2 text-sm font-bold text-green-200 shadow-lg shadow-green-950/20 backdrop-blur-md">
+            <ShieldCheck className="h-4 w-4" />
+            Not happy in 24 hours? We will move your team for free. No questions asked.
+          </div>
         </motion.div>
 
         <motion.h1
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
-          className="text-5xl sm:text-6xl md:text-7xl font-extrabold text-white leading-[1.1] mb-8 tracking-tight"
+          className="mb-8 text-5xl font-extrabold leading-[1.05] text-white sm:text-6xl md:text-7xl"
         >
-          Serviced homes for
+          Corporate housing that beats
           <br />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-300 via-rose-400 to-rose-200">
-            teams on the move
+          <span className="gradient-text text-transparent bg-clip-text bg-gradient-to-r from-rose-200 via-white to-rose-300">
+            hotels and Airbnb
           </span>
         </motion.h1>
 
@@ -53,46 +59,52 @@ export default function Hero() {
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.6 }}
-          className="text-lg sm:text-xl text-gray-200 max-w-2xl mx-auto mb-12 leading-relaxed"
+          className="mx-auto mb-10 max-w-3xl text-lg leading-relaxed text-gray-200 sm:text-xl"
         >
-          Fully furnished, ready‑to‑live‑in homes for corporate guests and
-          long‑stay professionals. No hotel hassle. Just real homes with real
-          service.
+          Premium serviced homes for project teams, relocations, and long-stay
+          professionals. Human support, direct invoicing, consistent standards,
+          and no hotel markups.
         </motion.p>
 
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.8 }}
-          className="flex flex-col sm:flex-row justify-center gap-4"
+          className="flex flex-col justify-center gap-4 sm:flex-row"
         >
-          <a href="#properties">
-            <Button size="lg" className="bg-white text-gray-900 hover:bg-gray-100 rounded-full px-8 py-7 text-lg group shadow-xl shadow-white/10">
-              <Home className="mr-2 h-5 w-5" /> Browse properties
-              <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Button>
-          </a>
+          <BookingFlow triggerClassName="rounded-full" />
           <a href="#contact">
             <Button
               size="lg"
               variant="outline"
-              className="border-rose-400/50 text-rose-100 hover:bg-rose-600/20 hover:border-rose-300 rounded-full px-8 py-7 text-lg backdrop-blur-sm"
+              className="ripple h-14 rounded-full border-rose-400/50 px-8 text-lg text-rose-100 backdrop-blur-sm hover:border-rose-300 hover:bg-rose-600/20"
             >
-              <Building2 className="mr-2 h-5 w-5" /> Partner with us
+              <Building2 className="mr-2 h-5 w-5" /> Stop Overpaying Hotels
+            </Button>
+          </a>
+          <a href="#airbnb-comparison">
+            <Button
+              size="lg"
+              variant="outline"
+              className="ripple h-14 rounded-full border-white/20 bg-white/10 px-8 text-lg text-white backdrop-blur-sm hover:bg-white/20"
+            >
+              <BadgeCheck className="mr-2 h-5 w-5" /> Switch from Airbnb - Save 30%
             </Button>
           </a>
         </motion.div>
+
+        <PriceComparisonWidget />
 
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 1.0 }}
-          className="mt-20 grid grid-cols-3 gap-8 max-w-lg mx-auto"
+          className="mx-auto mt-12 grid max-w-2xl grid-cols-3 gap-5"
         >
           {[
-            { number: "50+", label: "Properties" },
-            { number: "200+", label: "Happy Teams" },
-            { number: "24/7", label: "Support" },
+            { number: "60s", label: "Booking flow" },
+            { number: "4 min", label: "Avg response" },
+            { number: "24/7", label: "Human support" },
           ].map((stat) => (
             <div key={stat.label} className="text-center">
               <div className="text-3xl font-bold text-white">{stat.number}</div>

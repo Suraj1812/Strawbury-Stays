@@ -1,7 +1,8 @@
 "use client";
+import Image from "next/image";
 import { motion } from "motion/react";
-import { FileText, Clock, ShieldCheck, PhoneCall, Building2, ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { FileText, Clock, ShieldCheck, PhoneCall } from "lucide-react";
+import BookingFlow from "@/components/conversion/booking-flow";
 
 const benefits = [
     {
@@ -12,7 +13,7 @@ const benefits = [
     {
         icon: <Clock className="h-6 w-6" />,
         title: "Fast Onboarding",
-        desc: "Get set up in hours, not days. One point of contact for all bookings.",
+        desc: "Get set up in hours, not days. One human point of contact for all bookings.",
     },
     {
         icon: <ShieldCheck className="h-6 w-6" />,
@@ -39,11 +40,11 @@ export default function CorporateSolutions() {
                     >
                         <span className="text-rose-600 font-semibold text-sm uppercase tracking-widest">For companies</span>
                         <h2 className="text-3xl font-bold text-gray-900 sm:text-4xl mt-3 mb-6">
-                            A <span className="text-rose-600">reliable partner</span> for your team's accommodation
+                            A <span className="text-rose-600">reliable partner</span> for team accommodation
                         </h2>
                         <p className="text-lg text-gray-600 mb-10 leading-relaxed">
-                            Whether you're relocating staff, hosting contractors, or
-                            accommodating project teams – we remove the friction from corporate
+                            Whether you are relocating staff, hosting contractors, or
+                            accommodating project teams - we remove the friction from corporate
                             housing.
                         </p>
 
@@ -75,12 +76,10 @@ export default function CorporateSolutions() {
                             transition={{ duration: 0.5, delay: 0.6 }}
                             className="mt-10"
                         >
-                            <a href="#contact">
-                                <Button size="lg" className="bg-rose-600 hover:bg-rose-700 text-white rounded-full px-8 py-7 text-lg group shadow-lg shadow-rose-600/25">
-                                    <Building2 className="mr-2 h-5 w-5" /> Become a partner
-                                    <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                                </Button>
-                            </a>
+                            <BookingFlow
+                                triggerLabel="Stop Overpaying Hotels"
+                                triggerClassName="rounded-full bg-rose-600 text-white hover:bg-rose-700 shadow-lg shadow-rose-600/25"
+                            />
                         </motion.div>
                     </motion.div>
 
@@ -91,14 +90,16 @@ export default function CorporateSolutions() {
                         transition={{ duration: 0.7, delay: 0.3 }}
                         className="relative mt-12 lg:mt-0"
                     >
-                        <div className="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl">
-                            <img
+                        <div className="relative aspect-[4/5] overflow-hidden rounded-lg shadow-2xl">
+                            <Image
                                 src="https://strawburystays.com/wp-content/uploads/2025/04/shutterstock_2290323429-scaled.jpg"
                                 alt="Corporate housing"
-                                className="w-full h-full object-cover"
+                                fill
+                                className="object-cover"
+                                sizes="(max-width: 1024px) 100vw, 50vw"
                             />
                         </div>
-                        <div className="absolute -bottom-6 -left-6 bg-white rounded-2xl shadow-xl p-6 border border-gray-100">
+                        <div className="absolute -bottom-6 -left-6 rounded-lg border border-gray-100 bg-white p-6 shadow-xl">
                             <div className="flex items-center gap-3">
                                 <div className="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center">
                                     <ShieldCheck className="h-6 w-6 text-green-600" />

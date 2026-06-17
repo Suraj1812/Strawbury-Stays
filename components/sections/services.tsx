@@ -12,7 +12,7 @@ const services = [
     {
         icon: <Wifi className="h-7 w-7" />,
         title: "Fast Wi‑Fi & Workspaces",
-        desc: "Dedicated work areas with high‑speed internet – ideal for remote work.",
+        desc: "Dedicated work areas with high-speed internet for remote teams and project leads.",
     },
     {
         icon: <CalendarRange className="h-7 w-7" />,
@@ -27,7 +27,7 @@ const services = [
     {
         icon: <Headphones className="h-7 w-7" />,
         title: "Dedicated Support",
-        desc: "Real humans, not bots. A team that picks up the phone when you need help.",
+        desc: "Real humans, not bots. A team that picks up the phone when your team needs help.",
     },
     {
         icon: <ShieldCheck className="h-7 w-7" />,
@@ -60,12 +60,12 @@ export default function Services() {
                     transition={{ duration: 0.6 }}
                     className="text-center max-w-3xl mx-auto mb-16"
                 >
-                    <span className="text-rose-600 font-semibold text-sm uppercase tracking-widest">What we offer</span>
+                    <span className="text-rose-600 font-semibold text-sm uppercase tracking-widest">Hotel-grade reliability</span>
                     <h2 className="text-3xl font-bold text-gray-900 sm:text-4xl mt-3 mb-4">
-                        Everything you need, <span className="text-rose-600">ready when you are</span>
+                        Everything your team needs, <span className="text-rose-600">ready now</span>
                     </h2>
                     <p className="text-lg text-gray-600">
-                        We take care of the details so your team can focus on what matters.
+                        Fully serviced homes with the standards companies expect and the speed hotels cannot match.
                     </p>
                 </motion.div>
 
@@ -78,9 +78,9 @@ export default function Services() {
                 >
                     {services.map((service, idx) => (
                         <motion.div key={idx} variants={itemVariants}>
-                            <Card className="group border border-gray-100 shadow-sm hover:shadow-xl hover:border-rose-100 transition-all duration-300 h-full">
+                            <Card className="group h-full border border-gray-100 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-rose-100 hover:shadow-xl md:hover:[transform:perspective(1000px)_rotateX(2deg)_rotateY(-2deg)_translateY(-8px)]">
                                 <CardContent className="p-8">
-                                    <div className="w-14 h-14 rounded-2xl bg-rose-50 flex items-center justify-center text-rose-600 mb-5 group-hover:bg-rose-600 group-hover:text-white transition-all duration-300">
+                                    <div className="w-14 h-14 rounded-lg bg-rose-50 flex items-center justify-center text-rose-600 mb-5 group-hover:bg-rose-600 group-hover:text-white transition-all duration-300">
                                         {service.icon}
                                     </div>
                                     <h3 className="text-xl font-semibold text-gray-900 mb-3">{service.title}</h3>

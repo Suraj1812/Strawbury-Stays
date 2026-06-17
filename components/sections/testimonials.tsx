@@ -58,7 +58,7 @@ export default function Testimonials() {
                                             <Star key={i} className="h-5 w-5 fill-rose-400 text-rose-400" />
                                         ))}
                                     </div>
-                                    <p className="text-gray-700 leading-relaxed mb-6">"{t.quote}"</p>
+                                    <p className="text-gray-700 leading-relaxed mb-6">{t.quote}</p>
                                     <div className="border-t border-gray-100 pt-4">
                                         <p className="font-semibold text-gray-900">{t.author}</p>
                                         <p className="text-sm text-gray-500">{t.role}</p>

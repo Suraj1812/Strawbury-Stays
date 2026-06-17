@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Image from "next/image";
 import { Mail, Phone, MapPin, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -18,7 +17,7 @@ export default function Footer() {
                             className="h-16 w-auto object-contain mb-6"
                         />
                         <p className="text-gray-400 mb-8 max-w-sm leading-relaxed">
-                            Serviced homes for teams on the move – across Greater Manchester. Real homes, real service.
+                            Corporate housing for teams on the move across Greater Manchester. Real homes, real service, no hotel markups.
                         </p>
                         <div className="flex gap-3">
                             {[
@@ -74,9 +73,9 @@ export default function Footer() {
                     </div>
 
                     <div className="lg:col-span-1">
-                        <h4 className="text-white font-semibold mb-6">Stay updated</h4>
+                        <h4 className="text-white font-semibold mb-6">Stop overpaying hotels</h4>
                         <div className="flex gap-2">
-                            <Input placeholder="Your email" className="rounded-xl bg-gray-800 border-gray-700 text-white h-11" />
+                            <Input placeholder="Work email" className="rounded-xl bg-gray-800 border-gray-700 text-white h-11" />
                             <Button size="icon" className="bg-rose-600 hover:bg-rose-700 rounded-xl h-11 w-11 flex-shrink-0">
                                 <ArrowRight className="h-4 w-4" />
                             </Button>
@@ -85,7 +84,7 @@ export default function Footer() {
                 </div>
 
                 <div className="border-t border-gray-800 mt-16 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-gray-500">
-                    <p>&copy; {new Date().getFullYear()} Strawbury Stays. All rights reserved.</p>
+                    <p>&copy; 2026 Strawbury Stays. All rights reserved.</p>
                     <a href="https://suitsyoumedia.co.uk/" target="_blank" rel="noopener noreferrer" className="hover:text-rose-400 transition">
                         Site by Suits You Media
                     </a>

@@ -1,17 +1,19 @@
 "use client";
 import { useState, useEffect } from "react";
-import Link from "next/link";
+import { Link } from "next-view-transitions";
 import Image from "next/image";
-import { Menu, Phone } from "lucide-react";
+import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { motion } from "motion/react";
+import BookingFlow from "@/components/conversion/booking-flow";
 
 const navLinks = [
     { name: "Home", href: "#home" },
     { name: "Services", href: "#services" },
     { name: "Properties", href: "#properties" },
     { name: "For Companies", href: "#corporate" },
+    { name: "Savings", href: "#savings" },
 ];
 
 export default function Navbar() {
@@ -59,11 +61,10 @@ export default function Navbar() {
                                 {link.name}
                             </a>
                         ))}
-                        <a href="#contact">
-                            <Button className="bg-rose-600 hover:bg-rose-700 text-white">
-                                <Phone className="mr-2 h-4 w-4" /> Talk to us
-                            </Button>
-                        </a>
+                        <BookingFlow
+                            triggerLabel="Book Now - No Hotel Markups"
+                            triggerClassName="h-10 rounded-lg bg-rose-600 px-4 py-0 text-sm text-white hover:bg-rose-700"
+                        />
                     </div>
 
                     <div className="md:hidden">
@@ -89,7 +90,7 @@ export default function Navbar() {
                                     ))}
                                     <a href="#contact">
                                         <Button className="w-full bg-rose-600 hover:bg-rose-700">
-                                            Contact
+                                            House Your Team in 24 Hours
                                         </Button>
                                     </a>
                                 </div>
